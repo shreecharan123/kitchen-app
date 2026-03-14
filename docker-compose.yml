@@ -1,0 +1,24 @@
+services:
+
+  db:
+    image: mongo:7
+    container_name: kitchen-db
+    ports:
+      - "27017:27017"
+
+  api:
+    build:
+      context: ./api
+    image: kitchen-api:local
+    environment:
+      MONGO_URI: mongodb://db:27017
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  web-ui:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
